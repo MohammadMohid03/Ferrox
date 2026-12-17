@@ -27,13 +27,27 @@ pub const QUOTE_TICK_SIZE: u64 = 10;
 /// Reference price used by the demo bot.
 pub const REFERENCE_PRICE: &str = "150";
 
-/// What the taker and watcher need.
+/// Display symbols of the demo's test tokens. The `t` prefix marks them as
+/// localnet test tokens, not the real assets.
+pub const BASE_SYMBOL: &str = "tSOL";
+/// Quote token symbol.
+pub const QUOTE_SYMBOL: &str = "tUSDC";
+
+/// What the taker, watcher and web server need.
 #[derive(Debug, Serialize, Deserialize)]
 pub struct DemoInfo {
     /// RPC URL.
     pub rpc_url: String,
     /// Market address.
     pub market: String,
+    /// Base mint.
+    pub base_mint: String,
+    /// Quote mint.
+    pub quote_mint: String,
+    /// Fee payer keypair file (funds the faucet).
+    pub payer_keypair: PathBuf,
+    /// Mint authority keypair file of both test mints (faucet).
+    pub mint_authority_keypair: PathBuf,
     /// Bot wallet.
     pub bot: String,
     /// Taker keypair file.
@@ -137,6 +151,8 @@ pub async fn seed(rpc_url: &str, api_url: &str, out: &Path) -> anyhow::Result<()
     let out = std::fs::canonicalize(out)?;
     write_keypair(&bot, &out.join("bot.json"))?;
     write_keypair(&taker, &out.join("taker.json"))?;
+    write_keypair(&chain.payer, &out.join("payer.json"))?;
+    write_keypair(&mint_authority, &out.join("mint_authority.json"))?;
     std::fs::write(
         out.join("bot.toml"),
         bot_config(rpc_url, api_url, &keys.market, &out.join("bot.json")),
@@ -144,6 +160,10 @@ pub async fn seed(rpc_url: &str, api_url: &str, out: &Path) -> anyhow::Result<()
     let info = DemoInfo {
         rpc_url: rpc_url.to_string(),
         market: keys.market.to_string(),
+        base_mint: base_mint.to_string(),
+        quote_mint: quote_mint.to_string(),
+        payer_keypair: out.join("payer.json"),
+        mint_authority_keypair: out.join("mint_authority.json"),
         bot: bot.pubkey().to_string(),
         taker_keypair: out.join("taker.json"),
         reference_price: REFERENCE_PRICE.to_string(),

@@ -2,7 +2,10 @@ target
 **/target
 .anchor
 test-ledger
-node_modules
+**/node_modules
+# Localnet demo keys and the web app are not part of the Rust images.
+demo
+web
 .git
 *-keypair.json
 !target/deploy/ferrox_clob.so

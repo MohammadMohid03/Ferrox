@@ -127,6 +127,25 @@ jobs:
       - name: Fuzz place_order / cancel_order / consume_events / withdraw
         run: FUZZING_METRICS=1 scripts/fuzz.sh
 
+  web:
+    name: web UI (typecheck, tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   audit:
     name: cargo-deny + cargo-audit
     runs-on: ubuntu-latest

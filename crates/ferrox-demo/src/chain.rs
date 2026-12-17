@@ -122,6 +122,72 @@ impl Chain {
     }
 }
 
+/// SPL Associated Token Account program.
+const ASSOCIATED_TOKEN_PROGRAM: &str = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+
+fn associated_token_program() -> anyhow::Result<Pubkey> {
+    ASSOCIATED_TOKEN_PROGRAM
+        .parse()
+        .context("associated token program id")
+}
+
+/// Decimals of a classic SPL mint.
+pub async fn mint_decimals(rpc: &RpcClient, mint: &Pubkey) -> anyhow::Result<u8> {
+    let data = rpc
+        .get_account_data(mint)
+        .await
+        .with_context(|| format!("mint {mint}"))?;
+    Ok(spl_token_2022::state::Mint::unpack(&data)?.decimals)
+}
+
+/// `owner`'s associated token account for a classic SPL `mint`.
+pub fn associated_token_address(owner: &Pubkey, mint: &Pubkey) -> anyhow::Result<Pubkey> {
+    Ok(Pubkey::find_program_address(
+        &[owner.as_ref(), TOKEN.as_ref(), mint.as_ref()],
+        &associated_token_program()?,
+    )
+    .0)
+}
+
+/// `CreateIdempotent` for an associated token account (no-op if it exists).
+pub fn create_ata_idempotent(
+    payer: &Pubkey,
+    ata: &Pubkey,
+    owner: &Pubkey,
+    mint: &Pubkey,
+) -> anyhow::Result<Instruction> {
+    Ok(Instruction {
+        program_id: associated_token_program()?,
+        accounts: vec![
+            AccountMeta::new(*payer, true),
+            AccountMeta::new(*ata, false),
+            AccountMeta::new_readonly(*owner, false),
+            AccountMeta::new_readonly(*mint, false),
+            AccountMeta::new_readonly(anchor_lang::system_program::ID, false),
+            AccountMeta::new_readonly(TOKEN, false),
+        ],
+        // 1 = CreateIdempotent.
+        data: vec![1],
+    })
+}
+
+/// `mint_to` on a classic SPL mint.
+pub fn mint_to(
+    mint: &Pubkey,
+    destination: &Pubkey,
+    authority: &Pubkey,
+    amount: u64,
+) -> anyhow::Result<Instruction> {
+    Ok(spl_token_2022::instruction::mint_to(
+        &TOKEN,
+        mint,
+        destination,
+        authority,
+        &[],
+        amount,
+    )?)
+}
+
 /// `system_program::create_account`, encoded by hand.
 fn system_create(
     payer: &Pubkey,

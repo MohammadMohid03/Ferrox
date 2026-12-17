@@ -59,6 +59,10 @@ sequenceDiagram
    and book deltas ([API.md](API.md)).
 7. **Bot.** Consumes the API (paper mode) or the chain directly (live mode),
    decides quotes and sends them back through step 1.
+8. **Web UI.** Renders the API's book, trades and candles; reads the
+   wallet's `OpenOrders` account and token balances straight from RPC; and
+   builds the same instructions as `ferrox-client`, signed in the user's
+   wallet (step 1).
 
 The demo (`scripts/demo.sh`) runs this whole loop on localnet: a market
 maker quoting, a taker hitting it, and the API's trade feed printed live.
@@ -75,6 +79,8 @@ maker quoting, a taker hitting it, and the API's trade feed printed live.
 | `tests` | LiteSVM integration tests against the compiled `.so`. |
 | `crates/ferrox-bot` | Market maker, paper arbitrage and transaction pipeline ([BOT.md](BOT.md)). Uses `ferrox-core` for the exact lock and fee math. |
 | `crates/ferrox-e2e` | End-to-end tests against the docker-compose stack. |
+| `crates/ferrox-demo` | Localnet demo: seeds a market, runs a taker, serves the web UI and a test-token faucet. |
+| `web` | React trading UI: reads the API and the chain, signs with the user's wallet ([WEB.md](WEB.md)). |
 
 Keeping the engine in a plain library means the exact matching code that
 runs on-chain is also unit-tested and property-tested natively in

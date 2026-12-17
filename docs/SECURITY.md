@@ -207,6 +207,22 @@ book, the queue and the balances untouched. This holds even off-chain, where
 there is no runtime rollback; the property tests compare byte snapshots to
 check it.
 
+### Web UI
+- **No custody.** The app never sees a private key: transactions are built
+  in the browser and signed in the user's wallet, which shows them before
+  signing. The burner wallet (a throwaway key in browser storage) is offered
+  only when the config says `localnet`.
+- **Faucet is localnet-only.** `ferrox-demo serve`, the only server with a
+  faucet, checks the genesis hash and refuses to start against any other
+  cluster. Requests are rate-limited per wallet, and the response never
+  includes key material.
+- **Exact amounts.** User input is parsed into ticks, lots and atoms with
+  `bigint`; input with more precision than the token has is rejected
+  instead of being rounded. Market orders carry a 5% price cap, so a thin
+  book cannot fill them at a runaway price.
+- **Defense in depth.** The UI's balance checks are advisory; the program
+  re-validates every order, lock and account.
+
 ## Verification
 
 ### Fuzzing

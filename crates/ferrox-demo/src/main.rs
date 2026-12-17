@@ -4,15 +4,19 @@
 //! ferrox-demo seed  --out demo          # market + funded bot and taker, writes demo/bot.toml
 //! ferrox-demo taker --info demo/demo.json
 //! ferrox-demo watch --info demo/demo.json
+//! ferrox-demo serve --info demo/demo.json   # web UI + test-token faucet on :3000
 //! ```
 //!
-//! `seed` refuses anything but a local validator (genesis-hash check).
+//! `seed` and `serve` refuse anything but a local validator (genesis-hash
+//! check).
 
 mod chain;
 mod seed;
+mod serve;
 mod taker;
 mod watch;
 
+use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::time::Duration;
 
@@ -63,6 +67,21 @@ enum Command {
         #[arg(long)]
         seconds: Option<u64>,
     },
+    /// Serve the web UI, its runtime config and a localnet test-token faucet.
+    Serve {
+        /// `demo.json` written by `seed`.
+        #[arg(long, default_value = "demo/demo.json")]
+        info: PathBuf,
+        /// Listen address.
+        #[arg(long, default_value = "127.0.0.1:3000")]
+        bind: SocketAddr,
+        /// Built web app.
+        #[arg(long, default_value = "web/dist")]
+        web_dir: PathBuf,
+        /// Ferrox API URL as seen from the browser.
+        #[arg(long, default_value = "http://127.0.0.1:8080")]
+        api: String,
+    },
 }
 
 #[tokio::main]
@@ -78,5 +97,19 @@ async fn main() -> anyhow::Result<()> {
             metrics,
             seconds,
         } => watch::run(&info, &api, &metrics, seconds.map(Duration::from_secs)).await,
+        Command::Serve {
+            info,
+            bind,
+            web_dir,
+            api,
+        } => {
+            serve::run(serve::ServeArgs {
+                info,
+                bind,
+                web_dir,
+                api,
+            })
+            .await
+        }
     }
 }

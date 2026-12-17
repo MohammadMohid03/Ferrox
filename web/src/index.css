@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@solana/wallet-adapter-react-ui/styles.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-bg: #07090e;
+  --color-panel: #0c1019;
+  --color-panel-2: #111725;
+  --color-raised: #161d2e;
+  --color-line: #1a2131;
+  --color-line-2: #252e44;
+  --color-muted: #7a8499;
+  --color-dim: #4f5870;
+  --color-text: #e7eaf2;
+  --color-buy: #1fc98e;
+  --color-buy-dim: #0f3d31;
+  --color-sell: #f6465d;
+  --color-sell-dim: #43171f;
+  --color-accent: #22d3ee;
+  --color-accent-2: #a78bfa;
+
+  --animate-flash-buy: flash-buy 0.9s ease-out;
+  --animate-flash-sell: flash-sell 0.9s ease-out;
+  --animate-toast-in: toast-in 0.25s ease-out;
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+
+  @keyframes flash-buy {
+    from { background-color: rgb(31 201 142 / 0.22); }
+    to { background-color: transparent; }
+  }
+  @keyframes flash-sell {
+    from { background-color: rgb(246 70 93 / 0.22); }
+    to { background-color: transparent; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    background-image:
+      radial-gradient(1200px 500px at 15% -10%, rgb(34 211 238 / 0.07), transparent 60%),
+      radial-gradient(900px 420px at 95% -5%, rgb(167 139 250 / 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(34 211 238 / 0.3);
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+}
+
+@utility panel {
+  @apply rounded-xl border border-line bg-panel/90 backdrop-blur-sm;
+}
+@utility panel-title {
+  @apply flex items-center justify-between px-4 pt-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted;
+}
+@utility num {
+  @apply font-mono tabular-nums;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-45;
+}
+@utility btn-ghost {
+  @apply btn border border-line-2 bg-panel-2 text-text hover:border-dim hover:bg-raised;
+}
+@utility btn-accent {
+  @apply btn bg-gradient-to-r from-accent to-accent-2 text-bg shadow-[0_0_24px_-6px_rgb(34_211_238/0.6)]
+    hover:brightness-110;
+}
+@utility field {
+  @apply flex items-center rounded-lg border border-line-2 bg-bg/60 px-3 transition
+    focus-within:border-accent/70 focus-within:ring-2 focus-within:ring-accent/15;
+  & input {
+    @apply num w-full bg-transparent py-2.5 text-right text-sm text-text outline-none placeholder:text-dim;
+  }
+}
+@utility tab {
+  @apply rounded-md px-2.5 py-1 text-xs font-medium text-muted transition hover:text-text;
+}
+@utility tab-active {
+  @apply bg-raised text-text;
+}
+
+/* Wallet adapter widgets, restyled to match. */
+.wallet-adapter-button {
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  line-height: 38px !important;
+}
+.wallet-adapter-button-trigger {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2)) !important;
+  color: var(--color-bg) !important;
+  font-weight: 650 !important;
+}
+.wallet-adapter-button-trigger:not([disabled]):hover {
+  filter: brightness(1.1);
+}
+.wallet-adapter-button-start-icon img {
+  border-radius: 4px;
+}
+.wallet-adapter-dropdown-list {
+  background: var(--color-panel-2) !important;
+  border: 1px solid var(--color-line-2);
+  font-family: var(--font-sans) !important;
+}
+.wallet-adapter-dropdown-list-item:hover {
+  background: var(--color-raised) !important;
+}
+.wallet-adapter-modal-wrapper {
+  background: var(--color-panel-2) !important;
+  border: 1px solid var(--color-line-2);
+  font-family: var(--font-sans) !important;
+}
+.wallet-adapter-modal-title {
+  font-weight: 600 !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button {
+  border-radius: 10px !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background: var(--color-raised) !important;
+}

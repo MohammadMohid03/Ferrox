@@ -10,6 +10,7 @@ publish = false
 anchor-lang.workspace = true
 anchor-spl.workspace = true
 anyhow.workspace = true
+axum.workspace = true
 clap.workspace = true
 ferrox-bot = { path = "../ferrox-bot" }
 ferrox-client = { path = "../ferrox-client" }
@@ -24,3 +25,4 @@ solana-signer = "3.0"
 solana-transaction = "4.3"
 tokio.workspace = true
 tokio-tungstenite = "0.28"
+tower-http = { workspace = true, features = ["fs"] }

@@ -6,7 +6,8 @@ on-chain against a zero-copy critbit book with price-time priority, fills
 settle through a permissionless event-queue crank, an indexer streams every
 event into PostgreSQL without gaps, an axum API serves REST and WebSocket
 market data, and a market-making bot quotes, skews for inventory and
-manages risk on devnet or localnet. The matching engine is one plain Rust
+manages risk on devnet or localnet. A React trading UI ties it together:
+live order book, candlestick chart and wallet trading. The matching engine is one plain Rust
 crate shared by the program and the off-chain services, so the exact code
 that runs on-chain is unit-tested, property-tested, fuzzed and benchmarked
 natively.
@@ -45,6 +46,8 @@ flowchart LR
     API -- trades, book, candles --> BOT
 ```
 
+![Ferrox trading UI](docs/images/ui-trade.png)
+
 Data flow, step by step: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data-flow-client--program--event-queue--crank--indexer--api--bot).
 
 ## Quickstart
@@ -54,8 +57,13 @@ WSL ([full setup](#building-and-testing)).
 
 ```bash
 docker compose up --build --wait     # validator + program, Postgres, indexer (:9100), API (:8080)
-scripts/demo.sh                      # seed a market, run the bot and a taker, print live trades
+scripts/demo.sh                      # seed a market, run the bot, a taker and the web UI
 ```
+
+Then open **http://127.0.0.1:3000**. Connect a wallet (the built-in burner
+wallet works with no setup), press **Faucet** for test tokens, **Enable
+trading**, and place orders against the market maker. See
+[docs/WEB.md](docs/WEB.md).
 
 `scripts/demo.sh` starts the compose stack itself if it is not running, so
 the second line alone is enough. It:
@@ -66,7 +74,8 @@ the second line alone is enough. It:
 2. starts `ferrox-bot mm --live` quoting a 3-level ladder around a fixed
    reference price of 150;
 3. starts a taker that sends random IOC orders every ~1.2 s;
-4. prints every trade from the API's WebSocket feed, and every 5 s the bot's
+4. serves the web trading UI on port 3000, with a localnet faucet;
+5. prints every trade from the API's WebSocket feed, and every 5 s the bot's
    inventory, PnL, quote count and fill rate from its Prometheus metrics.
 
 ```
@@ -80,7 +89,8 @@ time       side        size      price   maker
 Ctrl-C stops everything: the bot cancels its quotes first, then the stack
 is removed (`KEEP=1` keeps it running). `DEMO_SECONDS=75 scripts/demo.sh`
 stops by itself, which suits a 60–90 second screen recording. Generated
-keypairs and configs go to `demo/` (git-ignored).
+keypairs and configs go to `demo/` (git-ignored). Building the UI the first
+time needs Node.js 20+; `NO_WEB=1` skips it.
 
 ## Numbers
 
@@ -235,6 +245,33 @@ The threat model, with the mitigation and test for each threat, is in
 
 See [docs/BOT.md](docs/BOT.md) for the bot.
 
+## Web trading UI
+
+- **Trading screen** (`web/`, React + TypeScript + Tailwind): candlestick
+  chart with volume (TradingView Lightweight Charts), live order book with
+  depth bars and spread, trade tape, 24h stats.
+- **Wallet trading** on localnet/devnet: Phantom, Solflare or a burner
+  wallet; limit, post-only, IOC, FOK and market orders; cancel and cancel
+  all; deposit and withdraw; a three-step guided onboarding with a faucet.
+- **Exact and in sync with the program.** `bigint` math with the program's
+  lock and fee formulas; discriminators and errors read from the IDL; open
+  orders decoded from the on-chain account; byte layouts pinned by tests.
+- **Runs in the demo.** `ferrox-demo serve` hosts the app, its runtime
+  config and a localnet-only test-token faucet.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/ui-onboarding.png" alt="First visit: guided onboarding"><br><sub>First visit: connect, faucet, enable trading</sub></td>
+    <td width="50%"><img src="docs/images/ui-my-trades.png" alt="My trades tab"><br><sub>Fills by role (maker/taker) with explorer links</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/ui-deposit.png" alt="Deposit dialog"><br><sub>Deposit and withdraw between wallet and account</sub></td>
+    <td width="50%" align="center"><img src="docs/images/ui-mobile.png" alt="Mobile layout" width="45%"><br><sub>Responsive down to phone width</sub></td>
+  </tr>
+</table>
+
+Details: [docs/WEB.md](docs/WEB.md).
+
 ## What Phase 4 delivers
 
 - **Fuzzing.** Trident targets for `place_order`, `cancel_order`,
@@ -251,7 +288,8 @@ See [docs/BOT.md](docs/BOT.md) for the bot.
   - `anchor build` + `anchor test`;
   - the docker-compose end-to-end tests;
   - a bounded Trident run;
-  - `cargo deny` + `cargo audit`.
+  - `cargo deny` + `cargo audit`;
+  - the web UI's typecheck, unit tests and build.
 - **Demo.** `scripts/demo.sh` and the `ferrox-demo` crate (`seed`, `taker`,
   `watch`): one command from an empty machine to a market maker trading
   live on localnet.
@@ -277,7 +315,8 @@ crates/ferrox-indexer  RPC → PostgreSQL indexer
 crates/ferrox-api      REST + WebSocket API (axum)
 crates/ferrox-bot      market maker, paper arbitrage, transaction pipeline
 crates/ferrox-e2e      docker-compose end-to-end tests (SDK → API, bot → program)
-crates/ferrox-demo     localnet demo: seed a market, run a taker, print live trades
+crates/ferrox-demo     localnet demo: seed a market, taker, live trades, web server + faucet
+web                    React trading UI (order book, chart, wallet trading)
 trident-tests          Trident fuzz targets (separate workspace, Agave 2.x SVM)
 .github                CI workflow and setup actions
 config                 example bot configuration
@@ -287,7 +326,7 @@ migrations             PostgreSQL schema (sqlx)
 .sqlx                  sqlx offline query cache (committed)
 docker                 validator and service images
 idl                    generated Anchor IDL (JSON + TypeScript)
-docs                   architecture, API, bot, security, benchmarks
+docs                   architecture, API, bot, web UI, security, benchmarks
 scripts                build / test / lint helpers (Linux or WSL)
 ```
 
@@ -305,6 +344,7 @@ scripts/e2e.sh                # docker-compose stack + end-to-end test
 scripts/demo.sh               # localnet demo: market maker + taker, live trades
 scripts/fuzz.sh               # Trident fuzzing (FERROX_FUZZ_ITERATIONS, FERROX_FUZZ_FLOWS)
 cargo bench -p ferrox-core    # criterion benchmarks
+(cd web && npm ci && npm test && npm run build)   # web UI: tests + production build
 cargo deny check && cargo audit   # supply chain (as in CI)
 scripts/sqlx-prepare.sh       # after changing a query or migration: refresh .sqlx
 scripts/cu-report.sh          # compute-unit table
