@@ -1,0 +1,39 @@
+[package]
+name = "ferrox-api"
+description = "REST + WebSocket API over the Ferrox indexer database."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+bigdecimal.workspace = true
+bs58.workspace = true
+chrono.workspace = true
+clap.workspace = true
+futures-util.workspace = true
+metrics.workspace = true
+metrics-exporter-prometheus.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tower_governor.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+
+[dev-dependencies]
+anchor-lang.workspace = true
+ferrox-client = { path = "../ferrox-client" }
+ferrox-clob = { path = "../../programs/ferrox_clob", features = ["no-entrypoint"] }
+ferrox-indexer = { path = "../ferrox-indexer" }

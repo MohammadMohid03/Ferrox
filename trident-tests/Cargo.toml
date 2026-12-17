@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "ferrox-fuzz"
+version = "0.1.0"
+description = "Trident fuzz tests for the Ferrox CLOB program."
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "fuzz_0"
+path = "fuzz_0/test_fuzz.rs"
+
+[dependencies]
+borsh = "1.5.3"
+anchor-lang = { version = "=1.2.2", default-features = false, features = ["solana-v4"] }
+bytemuck = "1"
+trident-fuzz = { version = "=0.13.0-rc.4", features = ["token"] }
+ferrox-client = { path = "../crates/ferrox-client" }
+ferrox-clob = { path = "../programs/ferrox_clob", features = ["no-entrypoint"] }
+ferrox-core = { path = "../crates/ferrox-core" }

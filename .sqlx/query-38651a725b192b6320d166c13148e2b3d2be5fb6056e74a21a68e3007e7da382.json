@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO indexer_cursor (program_id, last_signature, last_slot, updated_at)\n           VALUES ($1, $2, $3, now())\n           ON CONFLICT (program_id) DO UPDATE\n           SET last_signature = EXCLUDED.last_signature,\n               last_slot = EXCLUDED.last_slot,\n               updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "38651a725b192b6320d166c13148e2b3d2be5fb6056e74a21a68e3007e7da382"
+}

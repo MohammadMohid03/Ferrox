@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 (SELECT COALESCE(MAX(id), 0) FROM fills WHERE market = $1) AS \"fill!\",\n                 (SELECT COALESCE(MAX(id), 0) FROM book_updates WHERE market = $1) AS \"book!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "fill!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "book!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "7c892ad2f5ef1eb254c66267007bcc730c5f3484239fbee38d856ae9ae8e24fc"
+}

@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE orders\n               SET filled_lots = filled_lots + $3,\n                   remaining_lots = remaining_lots - $3,\n                   status = CASE WHEN remaining_lots - $3 = 0 THEN 'filled' ELSE status END,\n                   updated_slot = $4,\n                   updated_at = $5\n               WHERE market = $1 AND order_id = $2 AND status = 'open' AND remaining_lots >= $3\n               RETURNING owner, remaining_lots",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "owner",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "owner"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "remaining_lots",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "remaining_lots"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Numeric",
+        "Numeric",
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "50bf93914baf7aedf36e57cef4dbfc3dbb774b788d7e0f143f175c55483b2905"
+}

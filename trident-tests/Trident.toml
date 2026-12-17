@@ -1,0 +1,10 @@
+# Trident fuzzing configuration.
+#
+# TridentSVM embeds an Agave 2.x runtime, which predates SBPF v3 (the
+# default target of the current toolchain). scripts/fuzz.sh therefore builds
+# the same program source for SBPF v0 into target/fuzz-sbf/. The deployed
+# v3 build is covered by the LiteSVM suite on the Agave 4 runtime.
+
+[[fuzz.programs]]
+address = "859smdS7G9dyi9vPuwBVJTZQnAij4tB5cPZko9RabHu5"
+program = "../target/fuzz-sbf/ferrox_clob.so"

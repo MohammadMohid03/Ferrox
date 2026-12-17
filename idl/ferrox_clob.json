@@ -1,0 +1,2741 @@
+{
+  "address": "859smdS7G9dyi9vPuwBVJTZQnAij4tB5cPZko9RabHu5",
+  "metadata": {
+    "name": "ferrox_clob",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Ferrox on-chain central limit order book (Anchor).",
+    "repository": "https://github.com/ferrox-dex/ferrox"
+  },
+  "instructions": [
+    {
+      "name": "cancel_all",
+      "docs": [
+        "Cancels up to `limit` resting orders."
+      ],
+      "discriminator": [
+        98,
+        191,
+        75,
+        220,
+        115,
+        40,
+        71,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "market",
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bids",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "asks",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "limit",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "cancel_order",
+      "docs": [
+        "Cancels a resting order by order id."
+      ],
+      "discriminator": [
+        95,
+        129,
+        237,
+        240,
+        8,
+        49,
+        223,
+        132
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "market",
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bids",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "asks",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "cancel_order_by_client_id",
+      "docs": [
+        "Cancels a resting order by client order id."
+      ],
+      "discriminator": [
+        223,
+        248,
+        134,
+        155,
+        106,
+        111,
+        152,
+        171
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "market",
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bids",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "asks",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "client_order_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "collect_fees",
+      "docs": [
+        "Authority only: transfers accrued fees out of the quote vault."
+      ],
+      "discriminator": [
+        164,
+        152,
+        207,
+        99,
+        30,
+        186,
+        19,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "market_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "quote_mint",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "quote_vault",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "quote_token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "consume_events",
+      "docs": [
+        "Permissionless crank: applies up to `limit` queued events."
+      ],
+      "discriminator": [
+        221,
+        145,
+        177,
+        52,
+        31,
+        47,
+        63,
+        201
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "event_queue",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "limit",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "create_open_orders",
+      "docs": [
+        "Creates the caller's open-orders account for a market."
+      ],
+      "discriminator": [
+        229,
+        194,
+        212,
+        172,
+        8,
+        10,
+        134,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "Wallet that will control the account."
+          ],
+          "signer": true
+        },
+        {
+          "name": "market"
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Moves tokens from the owner into the market's vaults."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "tokens",
+          "accounts": [
+            {
+              "name": "market"
+            },
+            {
+              "name": "market_authority",
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      109,
+                      97,
+                      114,
+                      107,
+                      101,
+                      116,
+                      95,
+                      97,
+                      117,
+                      116,
+                      104,
+                      111,
+                      114,
+                      105,
+                      116,
+                      121
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "market"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "base_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_token_program"
+            },
+            {
+              "name": "quote_token_program"
+            }
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tokens.market",
+                "account": "MarketTokens"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_base",
+          "writable": true
+        },
+        {
+          "name": "user_quote",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "base_amount",
+          "type": "u64"
+        },
+        {
+          "name": "quote_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_market",
+      "docs": [
+        "Creates a market, its vaults, and initialises the pre-allocated book",
+        "sides and event queue."
+      ],
+      "discriminator": [
+        35,
+        35,
+        189,
+        193,
+        155,
+        48,
+        170,
+        203
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Pays rent for the market and vaults."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "Market admin; signs so nobody can create markets in its name."
+          ],
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_mint"
+              },
+              {
+                "kind": "account",
+                "path": "quote_mint"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bids",
+          "docs": [
+            "Pre-allocated by the client, owned by this program, all zeros."
+          ],
+          "writable": true
+        },
+        {
+          "name": "asks",
+          "docs": [
+            "Pre-allocated by the client, owned by this program, all zeros."
+          ],
+          "writable": true
+        },
+        {
+          "name": "event_queue",
+          "docs": [
+            "Pre-allocated by the client, owned by this program, all zeros."
+          ],
+          "writable": true
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "base_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  97,
+                  115,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "quote_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  113,
+                  117,
+                  111,
+                  116,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "base_token_program"
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "InitializeMarketArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "place_order",
+      "docs": [
+        "Places a limit, post-only, IOC or FOK order."
+      ],
+      "discriminator": [
+        51,
+        194,
+        155,
+        175,
+        109,
+        130,
+        96,
+        106
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bids",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "asks",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "event_queue",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "program"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "PlaceOrderArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_funds",
+      "docs": [
+        "Permissionless: sends all free balances to the owner's token accounts."
+      ],
+      "discriminator": [
+        238,
+        64,
+        163,
+        96,
+        75,
+        171,
+        16,
+        33
+      ],
+      "accounts": [
+        {
+          "name": "tokens",
+          "accounts": [
+            {
+              "name": "market"
+            },
+            {
+              "name": "market_authority",
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      109,
+                      97,
+                      114,
+                      107,
+                      101,
+                      116,
+                      95,
+                      97,
+                      117,
+                      116,
+                      104,
+                      111,
+                      114,
+                      105,
+                      116,
+                      121
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "market"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "base_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_token_program"
+            },
+            {
+              "name": "quote_token_program"
+            }
+          ]
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "token accounts' authority."
+          ],
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tokens.market",
+                "account": "MarketTokens"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_base",
+          "writable": true
+        },
+        {
+          "name": "owner_quote",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Moves free balance out to any token accounts the owner chooses."
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "open_orders"
+          ]
+        },
+        {
+          "name": "tokens",
+          "accounts": [
+            {
+              "name": "market"
+            },
+            {
+              "name": "market_authority",
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      109,
+                      97,
+                      114,
+                      107,
+                      101,
+                      116,
+                      95,
+                      97,
+                      117,
+                      116,
+                      104,
+                      111,
+                      114,
+                      105,
+                      116,
+                      121
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "market"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "base_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_mint",
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "quote_vault",
+              "writable": true,
+              "relations": [
+                "market"
+              ]
+            },
+            {
+              "name": "base_token_program"
+            },
+            {
+              "name": "quote_token_program"
+            }
+          ]
+        },
+        {
+          "name": "open_orders",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  110,
+                  95,
+                  111,
+                  114,
+                  100,
+                  101,
+                  114,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tokens.market",
+                "account": "MarketTokens"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination_base",
+          "docs": [
+            "Any base token account; the owner chooses where funds go."
+          ],
+          "writable": true
+        },
+        {
+          "name": "destination_quote",
+          "docs": [
+            "Any quote token account; the owner chooses where funds go."
+          ],
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "base_amount",
+          "type": "u64"
+        },
+        {
+          "name": "quote_amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "BookSide",
+      "discriminator": [
+        72,
+        44,
+        225,
+        141,
+        178,
+        130,
+        97,
+        57
+      ]
+    },
+    {
+      "name": "EventQueueAccount",
+      "discriminator": [
+        93,
+        20,
+        178,
+        103,
+        91,
+        97,
+        89,
+        162
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "OpenOrders",
+      "discriminator": [
+        139,
+        166,
+        123,
+        206,
+        111,
+        2,
+        116,
+        33
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "EventsConsumed",
+      "discriminator": [
+        215,
+        189,
+        44,
+        221,
+        117,
+        199,
+        17,
+        252
+      ]
+    },
+    {
+      "name": "FeesCollected",
+      "discriminator": [
+        233,
+        23,
+        117,
+        225,
+        107,
+        178,
+        254,
+        8
+      ]
+    },
+    {
+      "name": "FundsMoved",
+      "discriminator": [
+        45,
+        213,
+        142,
+        27,
+        233,
+        76,
+        210,
+        8
+      ]
+    },
+    {
+      "name": "MarketInitialized",
+      "discriminator": [
+        134,
+        160,
+        122,
+        87,
+        50,
+        3,
+        255,
+        81
+      ]
+    },
+    {
+      "name": "OrderPlaced",
+      "discriminator": [
+        96,
+        130,
+        204,
+        234,
+        169,
+        219,
+        216,
+        227
+      ]
+    },
+    {
+      "name": "OrdersCancelled",
+      "discriminator": [
+        7,
+        134,
+        210,
+        3,
+        65,
+        222,
+        254,
+        188
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidPrice",
+      "msg": "Price must be greater than zero"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidQuantity",
+      "msg": "Quantity must be greater than zero"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidMarketParams",
+      "msg": "Invalid market parameters (lot/tick size or fees)"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidMatchLimit",
+      "msg": "max_fills must be between 1 and the program limit"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidEnumValue",
+      "msg": "Invalid enum value in account data"
+    },
+    {
+      "code": 6006,
+      "name": "BookFull",
+      "msg": "Order book side is full and the order is not better than the worst resting order"
+    },
+    {
+      "code": 6007,
+      "name": "EventQueueFull",
+      "msg": "Event queue is full; crank consume_events first"
+    },
+    {
+      "code": 6008,
+      "name": "EventQueueEmpty",
+      "msg": "Event queue is empty"
+    },
+    {
+      "code": 6009,
+      "name": "DuplicateOrderId",
+      "msg": "Duplicate order id"
+    },
+    {
+      "code": 6010,
+      "name": "OrderNotFound",
+      "msg": "Order not found on the book (filled, cancelled, or awaiting the crank)"
+    },
+    {
+      "code": 6011,
+      "name": "TooManyOpenOrders",
+      "msg": "Too many open orders for this account"
+    },
+    {
+      "code": 6012,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient free balance in the open-orders account"
+    },
+    {
+      "code": 6013,
+      "name": "PostOnlyWouldCross",
+      "msg": "Post-only order would cross the book"
+    },
+    {
+      "code": 6014,
+      "name": "FillOrKillNotFilled",
+      "msg": "Fill-or-kill order could not be completely filled"
+    },
+    {
+      "code": 6015,
+      "name": "SelfTrade",
+      "msg": "Order would trade against the owner's own resting order"
+    },
+    {
+      "code": 6016,
+      "name": "InvariantViolation",
+      "msg": "Internal invariant violated"
+    },
+    {
+      "code": 6017,
+      "name": "SameMint",
+      "msg": "Base and quote mints must differ"
+    },
+    {
+      "code": 6018,
+      "name": "DuplicateBookAccount",
+      "msg": "Bids, asks and event queue must be distinct accounts"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidAccountSize",
+      "msg": "Account has the wrong size"
+    },
+    {
+      "code": 6020,
+      "name": "UnsupportedMintExtension",
+      "msg": "Mint uses a Token-2022 extension that is not supported"
+    },
+    {
+      "code": 6021,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6022,
+      "name": "MissingOpenOrdersAccount",
+      "msg": "Open-orders account for the next event was not supplied"
+    },
+    {
+      "code": 6023,
+      "name": "WrongMarket",
+      "msg": "Open-orders account belongs to a different market"
+    },
+    {
+      "code": 6024,
+      "name": "AccountNotWritable",
+      "msg": "Remaining account must be writable"
+    },
+    {
+      "code": 6025,
+      "name": "NoFeesToCollect",
+      "msg": "No fees to collect"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidTimestamp",
+      "msg": "Clock returned a negative timestamp"
+    }
+  ],
+  "types": [
+    {
+      "name": "AnyEvent",
+      "docs": [
+        "Queue event. kind: 1 fill, 2 out; data is kind-specific."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kind",
+            "type": "u8"
+          },
+          {
+            "name": "pad",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "data",
+            "type": {
+              "array": [
+                "u64",
+                17
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AnyNode",
+      "docs": [
+        "Critbit node. tag: 0 unused, 1 inner, 2 leaf, 3 free; data is tag-specific."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "u32"
+          },
+          {
+            "name": "pad",
+            "type": "u32"
+          },
+          {
+            "name": "data",
+            "type": {
+              "array": [
+                "u64",
+                9
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BookSide",
+      "docs": [
+        "One side of the order book."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Owning market."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "0 = bids, 1 = asks."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "docs": [
+              "Explicit padding to 8-byte alignment."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "tree",
+            "docs": [
+              "Resting orders."
+            ],
+            "type": {
+              "defined": {
+                "name": "CritbitTree"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CritbitTree",
+      "docs": [
+        "Critbit tree of resting orders keyed by order id."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "root",
+            "type": "u32"
+          },
+          {
+            "name": "leaf_count",
+            "type": "u32"
+          },
+          {
+            "name": "free_list_head",
+            "type": "u32"
+          },
+          {
+            "name": "free_list_len",
+            "type": "u32"
+          },
+          {
+            "name": "bump_index",
+            "type": "u32"
+          },
+          {
+            "name": "pad",
+            "type": "u32"
+          },
+          {
+            "name": "nodes",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "AnyNode"
+                  }
+                },
+                1023
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventQueue",
+      "docs": [
+        "Ring buffer of events awaiting the crank."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "head",
+            "type": "u32"
+          },
+          {
+            "name": "count",
+            "type": "u32"
+          },
+          {
+            "name": "seq_num",
+            "type": "u64"
+          },
+          {
+            "name": "events",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "AnyEvent"
+                  }
+                },
+                256
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventQueueAccount",
+      "docs": [
+        "Fill/out events awaiting the crank."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Owning market."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "queue",
+            "docs": [
+              "The ring buffer."
+            ],
+            "type": {
+              "defined": {
+                "name": "EventQueue"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventsConsumed",
+      "docs": [
+        "The crank processed events. (Informational.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "count",
+            "docs": [
+              "Events processed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "remaining",
+            "docs": [
+              "Events still queued."
+            ],
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeesCollected",
+      "docs": [
+        "Fees were collected. (Informational.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "Quote atoms collected."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FillRecord",
+      "docs": [
+        "One fill of an incoming order against a resting maker order."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "seq_num",
+            "docs": [
+              "Event-queue sequence number; `(market, seq_num)` identifies the fill."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "maker",
+            "docs": [
+              "Maker open-orders account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "maker_order_id",
+            "docs": [
+              "Maker order id."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "maker_client_order_id",
+            "docs": [
+              "Maker client order id."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "price",
+            "docs": [
+              "Execution price (ticks): always the maker's price."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quantity",
+            "docs": [
+              "Lots filled."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "maker_out",
+            "docs": [
+              "Whether the maker order is now fully filled."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FundsMoved",
+      "docs": [
+        "Tokens moved between a user and the vaults. (Informational.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "open_orders",
+            "docs": [
+              "Open-orders account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "kind",
+            "docs": [
+              "0 deposit, 1 withdraw, 2 settle."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "base_amount",
+            "docs": [
+              "Base atoms."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_amount",
+            "docs": [
+              "Quote atoms."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeMarketArgs",
+      "docs": [
+        "Numeric configuration of a new market."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "base_lot_size",
+            "docs": [
+              "Base atoms per lot."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_tick_size",
+            "docs": [
+              "Quote atoms per lot per price tick."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "taker_fee_bps",
+            "docs": [
+              "Taker fee (bps, at most 1000)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "maker_fee_bps",
+            "docs": [
+              "Maker fee (bps, at most the taker fee)."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "docs": [
+        "Market configuration and accounting."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Admin allowed to collect fees."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "docs": [
+              "Base mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_mint",
+            "docs": [
+              "Quote mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_vault",
+            "docs": [
+              "Base vault (PDA token account)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_vault",
+            "docs": [
+              "Quote vault (PDA token account)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bids",
+            "docs": [
+              "Bid side."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "asks",
+            "docs": [
+              "Ask side."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "event_queue",
+            "docs": [
+              "Event queue."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_lot_size",
+            "docs": [
+              "Base atoms per lot."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_tick_size",
+            "docs": [
+              "Quote atoms per lot per tick."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "taker_fee_bps",
+            "docs": [
+              "Taker fee in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "maker_fee_bps",
+            "docs": [
+              "Maker fee in basis points."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "base_decimals",
+            "docs": [
+              "Base mint decimals (for `transfer_checked`)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "quote_decimals",
+            "docs": [
+              "Quote mint decimals (for `transfer_checked`)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "fees_accrued",
+            "docs": [
+              "Fees accrued and not yet collected, in quote atoms."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fees_collected",
+            "docs": [
+              "Fees collected over the market's lifetime, in quote atoms."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "order_seq",
+            "docs": [
+              "Next order sequence number (makes order ids unique)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Market PDA bump."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "authority_bump",
+            "docs": [
+              "Market authority PDA bump."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "base_vault_bump",
+            "docs": [
+              "Base vault PDA bump."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "quote_vault_bump",
+            "docs": [
+              "Quote vault PDA bump."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketInitialized",
+      "docs": [
+        "A market was created. (Indexed.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "docs": [
+              "Market authority (fee collector)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "docs": [
+              "Base mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_mint",
+            "docs": [
+              "Quote mint."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bids",
+            "docs": [
+              "Bids book side."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "asks",
+            "docs": [
+              "Asks book side."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "event_queue",
+            "docs": [
+              "Event queue."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "base_decimals",
+            "docs": [
+              "Base mint decimals."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "quote_decimals",
+            "docs": [
+              "Quote mint decimals."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "base_lot_size",
+            "docs": [
+              "Base atoms per lot."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_tick_size",
+            "docs": [
+              "Quote atoms per lot per tick."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "taker_fee_bps",
+            "docs": [
+              "Taker fee (bps)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "maker_fee_bps",
+            "docs": [
+              "Maker fee (bps)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Unix timestamp."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OpenOrders",
+      "docs": [
+        "A user's balances and resting orders on one market."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Wallet that controls this account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "docs": [
+              "Market this account trades on."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "docs": [
+              "Explicit padding to 8-byte alignment."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "docs": [
+              "Balances and order slots."
+            ],
+            "type": {
+              "defined": {
+                "name": "OpenOrdersState"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OpenOrdersState",
+      "docs": [
+        "A trader's free/locked balances and resting orders."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "base_free",
+            "type": "u64"
+          },
+          {
+            "name": "base_locked",
+            "type": "u64"
+          },
+          {
+            "name": "quote_free",
+            "type": "u64"
+          },
+          {
+            "name": "quote_locked",
+            "type": "u64"
+          },
+          {
+            "name": "slots",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "OrderSlot"
+                  }
+                },
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderPlaced",
+      "docs": [
+        "An order was placed, with everything it did to the book. (Indexed.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "open_orders",
+            "docs": [
+              "Taker open-orders account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "Wallet that signed."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "0 = bid, 1 = ask."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "order_type",
+            "docs": [
+              "0 limit, 1 post-only, 2 IOC, 3 FOK."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "limit_price",
+            "docs": [
+              "Limit price (ticks)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_base_lots",
+            "docs": [
+              "Requested quantity (lots)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "client_order_id",
+            "docs": [
+              "Client order id."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "base_lots_filled",
+            "docs": [
+              "Lots filled immediately."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_notional",
+            "docs": [
+              "Quote notional of those fills."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "taker_fee",
+            "docs": [
+              "Taker fee paid."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "posted_order_id",
+            "docs": [
+              "Id of the posted remainder, if any."
+            ],
+            "type": {
+              "option": "u128"
+            }
+          },
+          {
+            "name": "posted_base_lots",
+            "docs": [
+              "Lots posted."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "expired_base_lots",
+            "docs": [
+              "Lots that neither filled nor posted."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Unix timestamp."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fills",
+            "docs": [
+              "Fills, in execution order."
+            ],
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "FillRecord"
+                }
+              }
+            }
+          },
+          {
+            "name": "removed",
+            "docs": [
+              "Resting orders removed by self-trade prevention or eviction."
+            ],
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "RemovedOrder"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderSlot",
+      "docs": [
+        "One resting order owned by an open-orders account."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "order_id",
+            "type": {
+              "defined": {
+                "name": "PodU128"
+              }
+            }
+          },
+          {
+            "name": "client_order_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": "u8"
+          },
+          {
+            "name": "is_used",
+            "type": "u8"
+          },
+          {
+            "name": "pad",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderTypeArg",
+      "docs": [
+        "Order type argument."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Limit"
+          },
+          {
+            "name": "PostOnly"
+          },
+          {
+            "name": "ImmediateOrCancel"
+          },
+          {
+            "name": "FillOrKill"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrdersCancelled",
+      "docs": [
+        "Resting orders were cancelled by their owner. (Indexed.)"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "Market address."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Unix timestamp."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "orders",
+            "docs": [
+              "The cancelled orders (reason [`cancel_reason::OWNER`])."
+            ],
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "RemovedOrder"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlaceOrderArgs",
+      "docs": [
+        "Arguments of `place_order`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "side",
+            "docs": [
+              "Bid or ask."
+            ],
+            "type": {
+              "defined": {
+                "name": "SideArg"
+              }
+            }
+          },
+          {
+            "name": "limit_price",
+            "docs": [
+              "Limit price in ticks."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_base_lots",
+            "docs": [
+              "Quantity in base lots."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "order_type",
+            "docs": [
+              "Order type."
+            ],
+            "type": {
+              "defined": {
+                "name": "OrderTypeArg"
+              }
+            }
+          },
+          {
+            "name": "self_trade",
+            "docs": [
+              "Self-trade prevention."
+            ],
+            "type": {
+              "defined": {
+                "name": "SelfTradeArg"
+              }
+            }
+          },
+          {
+            "name": "client_order_id",
+            "docs": [
+              "Client order id."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_fills",
+            "docs": [
+              "Maximum makers to match against (1..=64)."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PodU128",
+      "docs": [
+        "u128 as two little-endian u64 words (low word first), 8-byte aligned."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "words",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RemovedOrder",
+      "docs": [
+        "A resting order that left the book without trading."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "open_orders",
+            "docs": [
+              "Owner open-orders account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "order_id",
+            "docs": [
+              "Order id."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "client_order_id",
+            "docs": [
+              "Client order id."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "0 = bid, 1 = ask."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "base_lots",
+            "docs": [
+              "Lots that were still resting."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reason",
+            "docs": [
+              "See [`cancel_reason`]."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SelfTradeArg",
+      "docs": [
+        "Self-trade prevention argument."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "CancelResting"
+          },
+          {
+            "name": "CancelTaking"
+          },
+          {
+            "name": "AbortTransaction"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SideArg",
+      "docs": [
+        "Order side argument."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Bid"
+          },
+          {
+            "name": "Ask"
+          }
+        ]
+      }
+    }
+  ]
+}

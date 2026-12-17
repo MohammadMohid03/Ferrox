@@ -1,0 +1,26 @@
+[package]
+name = "ferrox-demo"
+description = "Localnet demo: seeds a market, runs a random taker and prints live trades."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+anchor-lang.workspace = true
+anchor-spl.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+ferrox-bot = { path = "../ferrox-bot" }
+ferrox-client = { path = "../ferrox-client" }
+futures-util.workspace = true
+reqwest = { version = "0.12.28", default-features = false, features = ["json"] }
+serde.workspace = true
+serde_json.workspace = true
+solana-commitment-config.workspace = true
+solana-keypair = "3.1"
+solana-rpc-client.workspace = true
+solana-signer = "3.0"
+solana-transaction = "4.3"
+tokio.workspace = true
+tokio-tungstenite = "0.28"

@@ -1,0 +1,37 @@
+name: Agave + Anchor CLI
+description: Installs the Agave release (cargo build-sbf, platform tools) and anchor-cli, cached.
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Agave and platform tools
+      id: agave-cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.local/share/solana
+          ~/.cache/solana
+        key: agave-${{ runner.os }}-${{ env.AGAVE_VERSION }}
+    - name: Install Agave
+      if: steps.agave-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: sh -c "$(curl -sSfL https://release.anza.xyz/v${AGAVE_VERSION}/install)"
+    - name: Add Agave to PATH
+      shell: bash
+      run: echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+    - name: Cache anchor-cli
+      id: anchor-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cargo/bin/anchor
+        key: anchor-cli-${{ runner.os }}-${{ env.ANCHOR_VERSION }}
+    - name: Install anchor-cli
+      if: steps.anchor-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo install anchor-cli --version "${ANCHOR_VERSION}" --locked
+    - name: Versions
+      shell: bash
+      run: |
+        solana --version
+        cargo build-sbf --version
+        anchor --version

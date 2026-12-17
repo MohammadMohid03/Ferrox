@@ -1,0 +1,5 @@
+# cargo-audit configuration. The reasoning for each exception is in deny.toml.
+[advisories]
+ignore = [
+    "RUSTSEC-2026-0620", # curve25519-dalek AVX-512 backend: not compiled on stable rustc
+]

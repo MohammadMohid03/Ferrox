@@ -1,0 +1,16 @@
+[package]
+name = "ferrox-client"
+description = "Rust SDK for the Ferrox CLOB: PDA helpers and instruction builders."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+anchor-lang.workspace = true
+anchor-spl.workspace = true
+ferrox-clob = { path = "../../programs/ferrox_clob", features = ["no-entrypoint"] }
+ferrox-core = { path = "../ferrox-core" }
+thiserror.workspace = true

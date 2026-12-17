@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT limit_price AS \"price!\", SUM(remaining_lots) AS \"lots!\", COUNT(*) AS \"orders!\"\n           FROM orders WHERE market = $1 AND side = 0 AND status = 'open'\n           GROUP BY limit_price ORDER BY limit_price DESC LIMIT $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "price!",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "limit_price"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "lots!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "orders!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "19df57f54747bd54f35a45635708539be2e5cfecf769d0e175a6da0463c8b123"
+}

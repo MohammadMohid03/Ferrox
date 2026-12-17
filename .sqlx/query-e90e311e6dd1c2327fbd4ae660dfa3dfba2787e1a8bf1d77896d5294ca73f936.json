@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT last_signature, last_slot FROM indexer_cursor WHERE program_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_signature",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "indexer_cursor",
+            "name": "last_signature"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "last_slot",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "indexer_cursor",
+            "name": "last_slot"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "e90e311e6dd1c2327fbd4ae660dfa3dfba2787e1a8bf1d77896d5294ca73f936"
+}

@@ -1,0 +1,7 @@
+# Host toolchain for the workspace (tests, services, tooling).
+# On-chain code is compiled by `cargo build-sbf` with Solana's platform tools,
+# which ignore this file.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

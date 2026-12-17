@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE orders\n           SET remaining_lots = 0, status = 'cancelled', close_reason = $3,\n               updated_slot = $4, updated_at = $5\n           WHERE market = $1 AND order_id = $2 AND status = 'open'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Numeric",
+        "Text",
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1d8cb0d10eee0a1ed42c1c1b3ff2e648a0bdf6a07fb6e8d20686cf239167aa86"
+}

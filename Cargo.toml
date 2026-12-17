@@ -1,0 +1,85 @@
+[workspace]
+resolver = "2"
+exclude = ["trident-tests"]
+members = [
+    "crates/ferrox-core",
+    "crates/ferrox-client",
+    "crates/ferrox-indexer",
+    "crates/ferrox-api",
+    "crates/ferrox-demo",
+    "crates/ferrox-e2e",
+    "crates/ferrox-bot",
+    "programs/ferrox_clob",
+    "tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/ferrox-dex/ferrox"
+authors = ["Ferrox contributors"]
+
+[workspace.dependencies]
+bytemuck = { version = "1.25", features = ["derive", "min_const_generics", "extern_crate_alloc"] }
+thiserror = "2"
+proptest = "1.12"
+# Anchor 1.2 supports two Solana crate cohorts; v4 matches LiteSVM 0.18.
+anchor-lang = { version = "=1.2.2", default-features = false, features = ["solana-v4"] }
+anchor-spl = { version = "=1.2.2", default-features = false, features = [
+    "solana-v4",
+    "token",
+    "token_2022",
+    "token_2022_extensions",
+    "associated_token",
+] }
+
+# Off-chain services (Phase 2+). The Solana RPC crates stay on the Agave 4.3
+# line that LiteSVM 0.18 pins (one lockfile per workspace). The JSON-RPC wire
+# protocol is unchanged against the 4.4 validator.
+anyhow = "1.0.100"
+axum = { version = "0.8.9", features = ["ws"] }
+base64 = "0.23"
+bigdecimal = "0.4"
+bs58 = "0.5"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+futures-util = "0.3.34"
+metrics = "0.25"
+metrics-exporter-prometheus = { version = "0.19", default-features = false, features = ["http-listener"] }
+secrecy = "0.10.3"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+solana-commitment-config = "3.1"
+solana-pubsub-client = "~4.3"
+solana-rpc-client = "~4.3"
+solana-rpc-client-api = "~4.3"
+solana-signature = "3.6"
+solana-transaction-status-client-types = "~4.3"
+sqlx = { version = "0.9.1", default-features = false, features = [
+    "runtime-tokio",
+    "postgres",
+    "macros",
+    "migrate",
+    "bigdecimal",
+    "chrono",
+    "json",
+] }
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7", features = ["cors", "trace", "request-id", "timeout"] }
+tower_governor = "0.8"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+utoipa = { version = "6.0", features = ["axum_extras", "chrono"] }
+utoipa-axum = "0.3"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

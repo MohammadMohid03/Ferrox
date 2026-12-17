@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO events (signature, event_index, slot, market, kind, data)\n               VALUES ($1, $2, $3, $4, $5, $6)\n               ON CONFLICT (signature, event_index) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4",
+        "Int8",
+        "Text",
+        "Text",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9b7fdcb76a88c15c96f0df1d0a4d3a929bb8b82fd881668ce24a9735a264db57"
+}

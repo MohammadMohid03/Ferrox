@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT quote_tick_size FROM markets WHERE address = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "quote_tick_size",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_tick_size"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f1308b4a72a54fd4355ad258bb91ee73a81387c421282a745050815e81f35af0"
+}

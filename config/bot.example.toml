@@ -1,0 +1,85 @@
+# ferrox-bot example configuration (devnet / localnet only).
+#
+# Copy to bot.toml and edit. Any key can be overridden from the environment:
+#   FERROX_BOT__<SECTION>__<KEY>, e.g. FERROX_BOT__RISK__MAX_POSITION_LOTS=500
+# URLs and API keys are treated as secrets and never logged. The signer is
+# only ever a keypair *file path*: no key material belongs in this file.
+
+[cluster]
+# Devnet or a local validator. The bot reads the genesis hash at startup and
+# refuses to sign anything on mainnet-beta.
+rpc_url = "http://127.0.0.1:8899"
+# Needed for `mm --live` and `deposit` only.
+keypair_path = "keys/ferrox-bot.json"   # no ~ expansion: relative or absolute
+
+[market]
+address = "REPLACE_WITH_MARKET_ADDRESS"
+api_url = "http://127.0.0.1:8080"
+
+[reference]
+# pyth | fixed | ferrox_mid
+source = "pyth"
+# Pyth SOL/USD PriceUpdateV2 on devnet, read over RPC.
+pyth_rpc_url = "https://api.devnet.solana.com"
+pyth_account = "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+max_staleness_secs = 60
+max_confidence_bps = 50
+# Used when source = "fixed" (quote units per base unit).
+# fixed_price = "150.25"
+
+[strategy]
+half_spread_bps = 20
+levels = 2
+level_spacing_bps = 10
+size_lots = 100
+target_inventory_lots = 0
+# Skew at max_position_lots of inventory; linear below.
+max_skew_bps = 30
+requote_interval_ms = 10000
+requote_threshold_bps = 5
+tick_ms = 1000
+
+[risk]
+max_position_lots = 1000
+# Quote-token amounts, as decimal strings.
+max_order_notional = "500"
+max_drawdown = "50"
+# Create this file (or press Ctrl-C) to cancel everything and stop quoting.
+kill_switch_file = "/tmp/ferrox-bot.kill"
+
+[execution]
+priority_fee_percentile = 75
+min_priority_fee = 0        # micro-lamports per CU
+max_priority_fee = 100000
+cu_margin_pct = 20          # CU limit = simulated units + margin
+resend_interval_ms = 1000
+max_resigns = 3             # fresh blockhashes after expiry
+
+# Optional, needs the `jito` build feature. Mainnet URLs are refused.
+# [execution.jito]
+# url = "https://REPLACE_WITH_DEVNET_OR_TEST_BLOCK_ENGINE/api/v1/bundles"
+# tip_account = "REPLACE_WITH_TIP_ACCOUNT"
+# tip_lamports = 1000
+
+[paper]
+# Starting virtual balances for `mm --paper`.
+base = "10"
+quote = "1000"
+
+[arb]
+# Read-only: compares the Ferrox book with Jupiter quotes, never trades.
+jupiter_url = "https://lite-api.jup.ag/swap/v1"
+# jupiter_api_key = "set via FERROX_BOT__ARB__JUPITER_API_KEY"
+base_mint = "So11111111111111111111111111111111111111112"
+base_mint_decimals = 9
+quote_mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+quote_mint_decimals = 6
+size_lots = 100
+min_profit_bps = 10
+tx_cost = "0.01"
+slippage_bps = 50
+interval_ms = 5000
+log_file = "arb-opportunities.jsonl"
+
+[metrics]
+addr = "0.0.0.0:9200"

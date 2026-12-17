@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO book_updates (market, slot, signature, side, price, quantity)\n               SELECT $1, $2, $3, $4, $5, COALESCE(SUM(remaining_lots), 0)\n               FROM orders\n               WHERE market = $1 AND side = $4 AND limit_price = $5 AND status = 'open'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Text",
+        "Int2",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "524ce668347d625fdb05e30cea836136f1d9b77382f276a347d9870ebcd88a95"
+}

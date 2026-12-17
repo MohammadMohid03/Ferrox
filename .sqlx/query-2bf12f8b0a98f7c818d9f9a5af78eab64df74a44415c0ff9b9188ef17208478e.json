@@ -1,0 +1,196 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT address, authority, base_mint, quote_mint, bids, asks, event_queue,\n                  base_decimals, quote_decimals, base_lot_size, quote_tick_size,\n                  taker_fee_bps, maker_fee_bps, created_slot, created_at\n           FROM markets WHERE address = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "address"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "authority",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "authority"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "base_mint",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "base_mint"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "quote_mint",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_mint"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "bids",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "bids"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "asks",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "asks"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "event_queue",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "event_queue"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "base_decimals",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "base_decimals"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "quote_decimals",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_decimals"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "base_lot_size",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "base_lot_size"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "quote_tick_size",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_tick_size"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "taker_fee_bps",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "taker_fee_bps"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "maker_fee_bps",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "maker_fee_bps"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_slot",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "created_slot"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2bf12f8b0a98f7c818d9f9a5af78eab64df74a44415c0ff9b9188ef17208478e"
+}

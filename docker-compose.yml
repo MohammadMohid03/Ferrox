@@ -1,0 +1,74 @@
+# Local stack: Postgres, a test validator with the program, the indexer and
+# the API. Localnet only; the database password is a local default.
+#
+#   docker compose up --build -d     # after scripts/build-program.sh
+#   curl localhost:8080/markets
+#   docker compose down -v
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ferrox
+      POSTGRES_PASSWORD: ${FERROX_PG_PASSWORD:-ferrox}
+      POSTGRES_DB: ferrox
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ferrox"]
+      interval: 2s
+      retries: 30
+
+  validator:
+    build:
+      context: .
+      dockerfile: docker/validator.Dockerfile
+    # Agave 4.4 asserts io_uring support at startup, and Docker's default
+    # seccomp profile blocks io_uring syscalls. Relaxed for this local test
+    # validator only; nothing else in the stack needs it.
+    security_opt: ["seccomp=unconfined"]
+    volumes:
+      - ./target/deploy/ferrox_clob.so:/program/ferrox_clob.so:ro
+    ports: ["8899:8899", "8900:8900"]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "-X", "POST", "-H", "Content-Type: application/json",
+             "-d", '{"jsonrpc":"2.0","id":1,"method":"getHealth"}', "http://validator:8899"]
+      interval: 2s
+      retries: 60
+
+  indexer:
+    build:
+      context: .
+      dockerfile: docker/services.Dockerfile
+      target: indexer
+    environment:
+      DATABASE_URL: postgres://ferrox:${FERROX_PG_PASSWORD:-ferrox}@postgres:5432/ferrox
+      FERROX_RPC_URL: http://validator:8899
+      FERROX_WS_URL: ws://validator:8900
+      FERROX_POLL_INTERVAL_MS: "500"
+      FERROX_RECONCILE_SECS: "10"
+      RUST_LOG: info,ferrox_indexer=debug
+    ports: ["9100:9100"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      validator: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:9100/metrics"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/services.Dockerfile
+      target: api
+    environment:
+      DATABASE_URL: postgres://ferrox:${FERROX_PG_PASSWORD:-ferrox}@postgres:5432/ferrox
+      FERROX_RATE_LIMIT_RPS: "50"
+      FERROX_RATE_LIMIT_BURST: "100"
+    ports: ["8080:8080"]
+    depends_on:
+      indexer: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8080/health"]
+      interval: 2s
+      retries: 30

@@ -1,0 +1,26 @@
+[package]
+name = "ferrox-tests"
+description = "LiteSVM integration tests for the Ferrox CLOB program."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+anchor-lang.workspace = true
+anchor-spl.workspace = true
+bytemuck.workspace = true
+ferrox-client = { path = "../crates/ferrox-client" }
+ferrox-clob = { path = "../programs/ferrox_clob", features = ["no-entrypoint"] }
+ferrox-core = { path = "../crates/ferrox-core" }
+litesvm = "0.18.4"
+proptest.workspace = true
+solana-keypair = "3.1"
+solana-message = "4.2"
+solana-signer = "3.0"
+solana-transaction = "4.1"

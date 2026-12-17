@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO markets (\n               address, authority, base_mint, quote_mint, bids, asks, event_queue,\n               base_decimals, quote_decimals, base_lot_size, quote_tick_size,\n               taker_fee_bps, maker_fee_bps, created_slot, created_signature, created_at)\n           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)\n           ON CONFLICT (address) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int2",
+        "Int2",
+        "Numeric",
+        "Numeric",
+        "Int4",
+        "Int4",
+        "Int8",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "232bc137370ea159cd4646f8bd7898e9e7f71b5b273ef22caa55f5f8c6b65f53"
+}

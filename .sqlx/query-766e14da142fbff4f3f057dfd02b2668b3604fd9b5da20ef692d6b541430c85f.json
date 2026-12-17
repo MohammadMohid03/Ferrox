@@ -1,0 +1,212 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, market, order_id, client_order_id, side, order_type, limit_price,\n                  original_lots, filled_lots, remaining_lots, status, close_reason,\n                  signature, placed_slot, placed_at, updated_at\n           FROM orders\n           WHERE owner = $1\n             AND ($2::text IS NULL OR market = $2)\n             AND ($3::text IS NULL OR status = $3)\n             AND ($4::bigint IS NULL OR id < $4)\n           ORDER BY id DESC LIMIT $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "market",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "market"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "order_id",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "client_order_id",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "client_order_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "side",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "side"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "order_type",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_type"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "limit_price",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "limit_price"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "original_lots",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "original_lots"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "filled_lots",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "filled_lots"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "remaining_lots",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "remaining_lots"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "close_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "close_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "signature",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "signature"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "placed_slot",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "placed_slot"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "placed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "placed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "766e14da142fbff4f3f057dfd02b2668b3604fd9b5da20ef692d6b541430c85f"
+}

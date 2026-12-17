@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT base_lot_size, quote_tick_size, base_decimals, quote_decimals\n               FROM markets WHERE address = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "base_lot_size",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "base_lot_size"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "quote_tick_size",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_tick_size"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "base_decimals",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "base_decimals"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "quote_decimals",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "markets",
+            "name": "quote_decimals"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9e1930769ea32e14833101b956b1347d6dab39322fd594f617efc9250f1329d9"
+}

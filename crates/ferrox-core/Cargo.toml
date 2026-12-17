@@ -1,0 +1,27 @@
+[package]
+name = "ferrox-core"
+description = "Shared order book engine for Ferrox: fixed-point units, critbit book, event queue, open-orders accounting and matching."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[features]
+# Anchor IDL descriptions of the zero-copy layouts; enabled by the program's
+# own `idl-build` feature (`anchor build`). Off-chain users never need it.
+idl-build = ["dep:anchor-lang-idl"]
+
+[dependencies]
+bytemuck.workspace = true
+thiserror.workspace = true
+anchor-lang-idl = { version = "0.1.4", features = ["build"], optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
+proptest.workspace = true
+
+[[bench]]
+name = "core"
+harness = false

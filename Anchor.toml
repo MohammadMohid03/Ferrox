@@ -1,0 +1,20 @@
+[toolchain]
+anchor_version = "1.2.2"
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+ferrox_clob = "859smdS7G9dyi9vPuwBVJTZQnAij4tB5cPZko9RabHu5"
+
+[programs.devnet]
+ferrox_clob = "859smdS7G9dyi9vPuwBVJTZQnAij4tB5cPZko9RabHu5"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test -p ferrox-tests -- --test-threads=4"

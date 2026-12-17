@@ -1,0 +1,24 @@
+[package]
+name = "ferrox-e2e"
+description = "End-to-end tests: validator + program + indexer + API + bot (docker-compose)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+anchor-lang.workspace = true
+anchor-spl.workspace = true
+ferrox-bot = { path = "../ferrox-bot" }
+ferrox-client = { path = "../ferrox-client" }
+ferrox-core = { path = "../ferrox-core" }
+reqwest = { version = "0.12.28", default-features = false, features = ["json"] }
+serde_json.workspace = true
+solana-commitment-config.workspace = true
+solana-keypair = "3.1"
+solana-rpc-client.workspace = true
+solana-signer = "3.0"
+solana-transaction = "4.3"
+tokio.workspace = true
